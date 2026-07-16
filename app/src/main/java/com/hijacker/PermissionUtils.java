@@ -41,6 +41,29 @@ public final class PermissionUtils {
     // Helper: returns the recommended runtime permissions used by the app that are dangerous.
     // Note: INTERNET and ACCESS_NETWORK_STATE are normal permissions and don't need runtime requests.
     public static String[] getDangerousPermissions(){
+        // Android 15+ needs MANAGE_EXTERNAL_STORAGE for full storage access
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) { // Android 15 = API 35
+            return new String[]{
+                    Manifest.permission.READ_EXTERNAL_STORAGE,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                    Manifest.permission.CHANGE_WIFI_STATE,
+                    Manifest.permission.ACCESS_WIFI_STATE,
+                    Manifest.permission.MANAGE_EXTERNAL_STORAGE
+            };
+        }
+        
+        // Android 11-14 also needs MANAGE_EXTERNAL_STORAGE
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) { // Android 11+
+            return new String[]{
+                    Manifest.permission.READ_EXTERNAL_STORAGE,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                    Manifest.permission.CHANGE_WIFI_STATE,
+                    Manifest.permission.ACCESS_WIFI_STATE,
+                    Manifest.permission.MANAGE_EXTERNAL_STORAGE
+            };
+        }
+        
+        // Android 6-10: Standard storage permissions
         return new String[]{
                 Manifest.permission.READ_EXTERNAL_STORAGE,
                 Manifest.permission.WRITE_EXTERNAL_STORAGE,
@@ -57,4 +80,3 @@ public final class PermissionUtils {
         return null;
     }
 }
-
